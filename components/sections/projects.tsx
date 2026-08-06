@@ -142,9 +142,9 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="scroll-mt-20 py-24">
+    <section id="projects" className="scroll-mt-20 py-20 md:py-28">
       <motion.div
-        className="space-y-16"
+        className="space-y-12"
         initial="hidden"
         whileInView="visible"
         variants={sharedAnimationVariants.containerVariants}
@@ -156,8 +156,8 @@ export function ProjectsSection() {
             <span className="text-sm font-semibold text-primary uppercase tracking-widest">Case Studies</span>
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
           </div>
-          <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground">Selected Work</h2>
-          <p className="text-lg text-foreground/70 max-w-3xl mx-auto leading-relaxed font-light">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground text-balance">Selected Work</h2>
+          <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed font-light">
             Projects that demonstrate thoughtful engineering, solid architecture, and attention to both technical and user experience details.
           </p>
         </div>
@@ -168,96 +168,64 @@ export function ProjectsSection() {
 
           return (
             <div key={category} className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                    <Icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="text-2xl font-bold">{category}</h3>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                  <Icon className="h-5 w-5 text-primary" />
                 </div>
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={() => handleSlideNav('prev', category)}
-                    className="hover:bg-primary/10"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={() => handleSlideNav('next', category)}
-                    className="hover:bg-primary/10"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </Button>
-                </div>
+                <h3 className="text-xl font-bold">{category}</h3>
               </div>
 
-              <Swiper
-                onSwiper={(swiper) => handleSwiperInit(swiper, category)}
-                spaceBetween={24}
-                slidesPerView={1.2}
-                breakpoints={{
-                  640: { slidesPerView: 1.5 },
-                  768: { slidesPerView: 2 },
-                  1024: { slidesPerView: 2.5 },
-                  1440: { slidesPerView: 3 },
-                }}
-              >
+              <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((project, index) => (
-                  <SwiperSlide key={`${project.title}-${index}`}>
-                    <motion.div variants={sharedAnimationVariants.cardVariants}>
-                      <Card className="group relative overflow-hidden flex flex-col h-full glass-effect-premium shadow-premium-md hover-lift border-primary/5">
-                        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                        <div className="relative flex flex-col h-full">
-                          <div className="aspect-video w-full overflow-hidden bg-background/30">
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
-                            />
+                  <motion.div key={`${project.title}-${index}`} variants={sharedAnimationVariants.cardVariants}>
+                    <Card className="group relative overflow-hidden flex flex-col h-full glass-effect-premium shadow-premium-md hover-lift border-primary/5">
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="relative flex flex-col h-full">
+                        <div className="aspect-video w-full overflow-hidden bg-background/30">
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="p-5 space-y-3 flex flex-col flex-grow border-t border-foreground/5">
+                          <div className="space-y-2 flex-grow">
+                            <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{project.title}</h3>
+                            <p className="text-xs text-foreground/60 leading-relaxed font-light">{project.description}</p>
                           </div>
-                          <div className="p-6 space-y-4 flex flex-col flex-grow border-t border-foreground/5">
-                            <div className="space-y-2 flex-grow">
-                              <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">{project.title}</h3>
-                              <p className="text-sm text-foreground/60 leading-relaxed font-light">{project.description}</p>
+                          <div className="space-y-3 pt-1">
+                            <div className="flex flex-wrap gap-1.5">
+                              {project.tags.map((tag) => (
+                                <Badge key={tag} variant="secondary" className="text-xs">
+                                  {tag}
+                                </Badge>
+                              ))}
                             </div>
-                            <div className="space-y-4 pt-2">
-                              <div className="flex flex-wrap gap-2">
-                                {project.tags.map((tag) => (
-                                  <Badge key={tag} variant="secondary" className="text-xs">
-                                    {tag}
-                                  </Badge>
-                                ))}
-                              </div>
-                              <div className="flex gap-3 pt-2">
-                                {project.demoUrl && project.demoUrl !== "#" && (
-                                  <Button size="sm" asChild className="flex-1">
-                                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                                      <ExternalLink className="mr-2 h-4 w-4" />
-                                      Demo
-                                    </a>
-                                  </Button>
-                                )}
-                                {project.githubUrl && project.githubUrl !== "#" && (
-                                  <Button size="sm" variant="outline" asChild className="flex-1">
-                                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                                      <Github className="mr-2 h-4 w-4" />
-                                      Code
-                                    </a>
-                                  </Button>
-                                )}
-                              </div>
+                            <div className="flex gap-2 pt-1">
+                              {project.demoUrl && project.demoUrl !== "#" && (
+                                <Button size="sm" asChild className="flex-1 text-xs h-8">
+                                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                                    <ExternalLink className="mr-1 h-3 w-3" />
+                                    Demo
+                                  </a>
+                                </Button>
+                              )}
+                              {project.githubUrl && project.githubUrl !== "#" && (
+                                <Button size="sm" variant="outline" asChild className="flex-1 text-xs h-8">
+                                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                                    <Github className="mr-1 h-3 w-3" />
+                                    Code
+                                  </a>
+                                </Button>
+                              )}
                             </div>
                           </div>
                         </div>
-                      </Card>
-                    </motion.div>
-                  </SwiperSlide>
+                      </div>
+                    </Card>
+                  </motion.div>
                 ))}
-              </Swiper>
+              </div>
             </div>
           );
         })}

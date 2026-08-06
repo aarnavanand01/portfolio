@@ -44,9 +44,9 @@ const cardVariants = {
 
 export function AchievementsSection() {
   return (
-    <section id="achievements" className="scroll-mt-20 py-24">
+    <section id="achievements" className="scroll-mt-20 py-20 md:py-28">
       <motion.div initial="hidden" whileInView="visible" variants={containerVariants}>
-        <div className="space-y-12">
+        <div className="space-y-10">
           <div className="space-y-6 text-center">
             <div className="inline-flex items-center justify-center gap-3">
               <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
@@ -54,28 +54,28 @@ export function AchievementsSection() {
               <span className="text-sm font-semibold text-primary uppercase tracking-widest">Milestones</span>
               <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
             </div>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground">Achievements</h2>
-            <p className="text-lg text-foreground/70 max-w-3xl mx-auto font-light">Recognitions and milestones achieved through dedication to excellence and continuous learning.</p>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground text-balance">Achievements</h2>
+            <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto font-light">Recognitions and milestones achieved through dedication to excellence and continuous learning.</p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             {achievements.map((achievement) => {
               const Icon = achievement.icon;
 
               return (
                 <motion.div key={achievement.title} variants={cardVariants} initial="hidden" whileInView="visible">
-                  <Card className="group relative overflow-hidden p-6 glass-effect-premium shadow-premium-md hover-lift border-primary/5">
+                  <Card className="group relative overflow-hidden p-5 glass-effect-premium shadow-premium-md hover-lift border-primary/5">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative flex gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-all duration-300">
-                        <Icon className="h-6 w-6 text-primary" />
+                    <div className="relative flex gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-all duration-300">
+                        <Icon className="h-5 w-5 text-primary" />
                       </div>
-                      <div className="space-y-2 flex-grow">
-                        <h3 className="font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
+                      <div className="space-y-1.5 flex-grow">
+                        <h3 className="font-semibold text-base text-foreground group-hover:text-primary transition-colors">
                           {achievement.title}
                         </h3>
-                        <p className="text-sm text-foreground/60 leading-relaxed font-light">{achievement.description}</p>
-                        <p className="text-xs font-semibold text-primary/80 pt-2">{achievement.year}</p>
+                        <p className="text-xs text-foreground/60 leading-relaxed font-light">{achievement.description}</p>
+                        <p className="text-xs font-semibold text-primary/80 pt-1">{achievement.year}</p>
                       </div>
                     </div>
                   </Card>
