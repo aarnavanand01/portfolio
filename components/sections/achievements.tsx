@@ -44,47 +44,49 @@ const cardVariants = {
 
 export function AchievementsSection() {
   return (
-    <section id="achievements" className="scroll-mt-20 py-20 md:py-28">
-      <motion.div initial="hidden" whileInView="visible" variants={containerVariants}>
-        <div className="space-y-10">
-          <div className="space-y-6 text-center">
-            <div className="inline-flex items-center justify-center gap-3">
-              <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
-              <Medal className="h-5 w-5 text-primary" />
-              <span className="text-sm font-semibold text-primary uppercase tracking-widest">Milestones</span>
-              <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
+    <section id="achievements" className="scroll-mt-20 py-16 md:py-24">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <motion.div initial="hidden" whileInView="visible" variants={containerVariants}>
+          <div className="space-y-8">
+            <div className="space-y-4 text-center">
+              <div className="inline-flex items-center justify-center gap-3">
+                <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
+                <Medal className="h-5 w-5 text-primary" />
+                <span className="text-sm font-semibold text-primary uppercase tracking-widest">Milestones</span>
+                <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
+              </div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">Achievements</h2>
+              <p className="text-sm md:text-base text-foreground/70 max-w-3xl mx-auto font-light">Recognitions and milestones achieved through dedication to excellence and continuous learning.</p>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground text-balance">Achievements</h2>
-            <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto font-light">Recognitions and milestones achieved through dedication to excellence and continuous learning.</p>
-          </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
             {achievements.map((achievement) => {
               const Icon = achievement.icon;
 
               return (
-                <motion.div key={achievement.title} variants={cardVariants} initial="hidden" whileInView="visible">
-                  <Card className="group relative overflow-hidden p-5 glass-effect-premium shadow-premium-md hover-lift border-primary/5">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative flex gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-all duration-300">
-                        <Icon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div className="space-y-1.5 flex-grow">
-                        <h3 className="font-semibold text-base text-foreground group-hover:text-primary transition-colors">
-                          {achievement.title}
-                        </h3>
-                        <p className="text-xs text-foreground/60 leading-relaxed font-light">{achievement.description}</p>
-                        <p className="text-xs font-semibold text-primary/80 pt-1">{achievement.year}</p>
-                      </div>
+              <motion.div key={achievement.title} variants={cardVariants} initial="hidden" whileInView="visible">
+                <Card className="group relative overflow-hidden p-4 glass-effect-premium shadow-premium-md hover-lift border-primary/5">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative flex gap-2">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-all duration-300">
+                      <Icon className="h-4 w-4 text-primary" />
                     </div>
-                  </Card>
-                </motion.div>
+                    <div className="space-y-1 flex-grow">
+                      <h3 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                        {achievement.title}
+                      </h3>
+                      <p className="text-xs text-foreground/60 leading-relaxed font-light">{achievement.description}</p>
+                      <p className="text-xs font-semibold text-primary/80 pt-0.5">{achievement.year}</p>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
               );
-            })}
+              })}
+            </div>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

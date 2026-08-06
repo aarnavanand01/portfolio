@@ -70,109 +70,110 @@ export function ContactSection() {
   );
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 md:py-28">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        variants={containerVariants}
-        className="mx-auto max-w-7xl"
-      >
-        <div className="md:flex md:flex-row-reverse md:items-center md:gap-8">
-          {/* Left Side - SVG Image */}
-          <div className="hidden md:flex w-full max-w-xs items-center justify-center">
-            <img
-              src="/donate2.svg"
-              alt="Coffee Chat"
-              className="h-full w-auto max-w-full object-contain"
-            />
-          </div>
-
-          {/* Right Side - Form */}
-          <Card className="flex-1 p-6 glass-effect-premium shadow-premium-lg border-primary/5 hover-lift flex flex-col">
-            <div className="flex flex-col items-center mb-4">
-              <MessageSquare className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold tracking-tight text-foreground mt-3">
-                Let's Connect
-              </h2>
-              <p className="text-foreground/60 text-center max-w-sm mt-2 text-sm font-light">
-                Have an idea, opportunity, or just want to discuss engineering? I'd love to hear from you.
-              </p>
+    <section id="contact" className="scroll-mt-20 py-16 md:py-24">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          variants={containerVariants}
+        >
+          <div className="md:flex md:flex-row-reverse md:items-center md:gap-6">
+            {/* Left Side - SVG Image */}
+            <div className="hidden md:flex w-full max-w-xs items-center justify-center">
+              <img
+                src="/donate2.svg"
+                alt="Coffee Chat"
+                className="h-full w-auto max-w-full object-contain"
+              />
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-3 flex flex-col h-full"
-              ref={formRef}
-            >
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label htmlFor="name" className="text-xs font-semibold text-foreground">
-                    Name
-                  </label>
-                  <Input
-                    name="name"
-                    id="name"
-                    placeholder="John Doe"
-                    required
-                    className="glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 text-sm h-9"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label htmlFor="email" className="text-xs font-semibold text-foreground">
-                    Email
-                  </label>
-                  <Input
-                    name="email"
-                    id="email"
-                    type="email"
-                    placeholder="john@example.com"
-                    required
-                    className="glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 text-sm h-9"
-                  />
-                </div>
+            {/* Right Side - Form */}
+            <Card className="flex-1 p-5 glass-effect-premium shadow-premium-lg border-primary/5 hover-lift flex flex-col">
+              <div className="flex flex-col items-center mb-3">
+                <MessageSquare className="h-7 w-7 text-primary" />
+                <h2 className="text-2xl font-bold tracking-tight text-foreground mt-2">
+                  Let's Connect
+                </h2>
+                <p className="text-foreground/60 text-center max-w-sm mt-1.5 text-xs md:text-sm font-light">
+                  Have an idea, opportunity, or just want to discuss engineering? I'd love to hear from you.
+                </p>
               </div>
-              <div className="space-y-1.5">
-                <label htmlFor="subject" className="text-xs font-semibold text-foreground">
-                  Subject
-                </label>
-                <Input
-                  name="subject"
-                  id="subject"
-                  placeholder="Project Inquiry"
-                  required
-                  className="glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 text-sm h-9"
-                />
-              </div>
-              <div className="space-y-1.5 flex-1">
-                <label htmlFor="message" className="text-xs font-semibold text-foreground">
-                  Message
-                </label>
-                <Textarea
-                  name="message"
-                  id="message"
-                  placeholder="Tell me about your project..."
-                  required
-                  className="min-h-[120px] glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 resize-none text-sm"
-                />
-              </div>
-              <Button
-                type="submit"
-                className="w-full flex items-center justify-center text-sm"
-                disabled={loading}
+
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-2.5 flex flex-col h-full"
+                ref={formRef}
               >
-                {loading ? (
-                  "Sending..."
-                ) : (
-                  <>
-                    <MessageSquare className="mr-2 h-4 w-4" />
-                    Send Message
-                  </>
-                )}
-              </Button>
-            </form>
-          </Card>
-        </div>
-      </motion.div>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <label htmlFor="name" className="text-xs font-semibold text-foreground">
+                      Name
+                    </label>
+                    <Input
+                      name="name"
+                      id="name"
+                      placeholder="John Doe"
+                      required
+                      className="glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 text-xs h-8"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label htmlFor="email" className="text-xs font-semibold text-foreground">
+                      Email
+                    </label>
+                    <Input
+                      name="email"
+                      id="email"
+                      type="email"
+                      placeholder="john@example.com"
+                      required
+                      className="glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 text-xs h-8"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="subject" className="text-xs font-semibold text-foreground">
+                    Subject
+                  </label>
+                  <Input
+                    name="subject"
+                    id="subject"
+                    placeholder="Project Inquiry"
+                    required
+                    className="glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 text-xs h-8"
+                  />
+                </div>
+                <div className="space-y-1 flex-1">
+                  <label htmlFor="message" className="text-xs font-semibold text-foreground">
+                    Message
+                  </label>
+                  <Textarea
+                    name="message"
+                    id="message"
+                    placeholder="Tell me about your project..."
+                    required
+                    className="min-h-[100px] glass-effect border-primary/10 bg-background/40 text-foreground placeholder:text-foreground/40 focus:border-primary/50 resize-none text-xs"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full flex items-center justify-center text-xs h-8"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    "Sending..."
+                  ) : (
+                    <>
+                      <MessageSquare className="mr-1.5 h-3.5 w-3.5" />
+                      Send Message
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Card>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

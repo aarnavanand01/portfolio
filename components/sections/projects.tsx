@@ -142,40 +142,41 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="scroll-mt-20 py-20 md:py-28">
-      <motion.div
-        className="space-y-12"
-        initial="hidden"
-        whileInView="visible"
-        variants={sharedAnimationVariants.containerVariants}
-      >
-        <div className="space-y-6 text-center">
-          <div className="inline-flex items-center justify-center gap-3">
-            <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
-            <Globe className="h-5 w-5 text-primary" />
-            <span className="text-sm font-semibold text-primary uppercase tracking-widest">Case Studies</span>
-            <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
+    <section id="projects" className="scroll-mt-20 py-16 md:py-24">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <motion.div
+          className="space-y-10"
+          initial="hidden"
+          whileInView="visible"
+          variants={sharedAnimationVariants.containerVariants}
+        >
+          <div className="space-y-4 text-center">
+            <div className="inline-flex items-center justify-center gap-3">
+              <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
+              <Globe className="h-5 w-5 text-primary" />
+              <span className="text-sm font-semibold text-primary uppercase tracking-widest">Case Studies</span>
+              <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
+            </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">Selected Work</h2>
+            <p className="text-sm md:text-base text-foreground/70 max-w-3xl mx-auto leading-relaxed font-light">
+              Projects that demonstrate thoughtful engineering, solid architecture, and attention to both technical and user experience details.
+            </p>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground text-balance">Selected Work</h2>
-          <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed font-light">
-            Projects that demonstrate thoughtful engineering, solid architecture, and attention to both technical and user experience details.
-          </p>
-        </div>
 
         {categories.map((category) => {
           const projects = projectCategories[category];
           const Icon = categoryIcons[category] || Globe;
 
           return (
-            <div key={category} className="space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                  <Icon className="h-5 w-5 text-primary" />
+            <div key={category} className="space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
+                  <Icon className="h-4 w-4 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold">{category}</h3>
+                <h3 className="text-base md:text-lg font-bold">{category}</h3>
               </div>
 
-              <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((project, index) => (
                   <motion.div key={`${project.title}-${index}`} variants={sharedAnimationVariants.cardVariants}>
                     <Card className="group relative overflow-hidden flex flex-col h-full glass-effect-premium shadow-premium-md hover-lift border-primary/5">
@@ -188,22 +189,22 @@ export function ProjectsSection() {
                             className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
-                        <div className="p-5 space-y-3 flex flex-col flex-grow border-t border-foreground/5">
-                          <div className="space-y-2 flex-grow">
-                            <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{project.title}</h3>
+                        <div className="p-4 space-y-2 flex flex-col flex-grow border-t border-foreground/5">
+                          <div className="space-y-1.5 flex-grow">
+                            <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{project.title}</h3>
                             <p className="text-xs text-foreground/60 leading-relaxed font-light">{project.description}</p>
                           </div>
-                          <div className="space-y-3 pt-1">
-                            <div className="flex flex-wrap gap-1.5">
+                          <div className="space-y-2 pt-1">
+                            <div className="flex flex-wrap gap-1">
                               {project.tags.map((tag) => (
-                                <Badge key={tag} variant="secondary" className="text-xs">
+                                <Badge key={tag} variant="secondary" className="text-xs py-0.5 px-2">
                                   {tag}
                                 </Badge>
                               ))}
                             </div>
-                            <div className="flex gap-2 pt-1">
+                            <div className="flex gap-2 pt-0.5">
                               {project.demoUrl && project.demoUrl !== "#" && (
-                                <Button size="sm" asChild className="flex-1 text-xs h-8">
+                                <Button size="sm" asChild className="flex-1 text-xs h-7 text-xs">
                                   <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                                     <ExternalLink className="mr-1 h-3 w-3" />
                                     Demo
@@ -211,7 +212,7 @@ export function ProjectsSection() {
                                 </Button>
                               )}
                               {project.githubUrl && project.githubUrl !== "#" && (
-                                <Button size="sm" variant="outline" asChild className="flex-1 text-xs h-8">
+                                <Button size="sm" variant="outline" asChild className="flex-1 text-xs h-7 text-xs">
                                   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                                     <Github className="mr-1 h-3 w-3" />
                                     Code
@@ -229,7 +230,8 @@ export function ProjectsSection() {
             </div>
           );
         })}
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

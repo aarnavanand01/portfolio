@@ -116,83 +116,85 @@ export function SkillsSection() {
   );
 
   return (
-    <section id="skills" className="scroll-mt-20 py-20 md:py-28">
-      <motion.div
-        className="space-y-10"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={containerVariants}
-      >
-        <div className="space-y-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center justify-center gap-3 mx-auto"
-          >
-            <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
-            <Sparkles className="h-5 w-5 text-primary" />
-            <span className="text-sm font-semibold text-primary uppercase tracking-widest">Expertise</span>
-            <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground text-balance">Technical Capabilities</h2>
-          <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed font-light">
-            Strong foundation across the full stack. I prioritize clean architecture, scalable patterns, and building systems developers enjoy working with.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {skillItems.map((category) => (
-            <motion.div key={category.category} variants={cardVariants}>
-              <Card className="relative overflow-hidden group h-full glass-effect-premium shadow-premium-md hover-lift border-primary/5">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative space-y-4 p-5">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-all duration-300 flex-shrink-0">
-                      <category.icon className="h-5 w-5 text-primary" />
-                    </div>
-                    <div className="space-y-0.5">
-                      <h3 className="text-sm font-semibold text-foreground">{category.category}</h3>
-                      <p className="text-xs text-foreground/60 font-light">{category.description}</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    {category.items.map((skill) => (
-                      <motion.div
-                        key={skill.name}
-                        className="space-y-1.5"
-                        onHoverStart={() => debouncedSetHoveredSkill(skill.name)}
-                        onHoverEnd={() => debouncedSetHoveredSkill(null)}
-                      >
-                        <div className="flex justify-between items-center">
-                          <span className="text-xs font-semibold text-foreground">{skill.name}</span>
-                          <span className={`text-xs font-medium transition-all duration-200 ${
-                            skill.isHovered ? 'text-primary scale-110' : 'text-foreground/60'
-                          }`}>
-                            {skill.level}%
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-border/30 overflow-hidden">
-                          <motion.div
-                            className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            variants={progressVariants}
-                            custom={skill.level}
-                          />
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </Card>
+    <section id="skills" className="scroll-mt-20 py-16 md:py-24">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <motion.div
+          className="space-y-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={containerVariants}
+        >
+          <div className="space-y-4 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center justify-center gap-3 mx-auto"
+            >
+              <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary" />
+              <Sparkles className="h-5 w-5 text-primary" />
+              <span className="text-sm font-semibold text-primary uppercase tracking-widest">Expertise</span>
+              <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary" />
             </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">Technical Capabilities</h2>
+            <p className="text-sm md:text-base text-foreground/70 max-w-3xl mx-auto leading-relaxed font-light">
+              Strong foundation across the full stack. I prioritize clean architecture, scalable patterns, and building systems developers enjoy working with.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {skillItems.map((category) => (
+              <motion.div key={category.category} variants={cardVariants}>
+                <Card className="relative overflow-hidden group h-full glass-effect-premium shadow-premium-md hover-lift border-primary/5">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative space-y-3 p-4">
+                    <div className="flex items-start gap-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-all duration-300 flex-shrink-0">
+                        <category.icon className="h-4 w-4 text-primary" />
+                      </div>
+                      <div className="space-y-0">
+                        <h3 className="text-xs font-semibold text-foreground">{category.category}</h3>
+                        <p className="text-xs text-foreground/60 font-light">{category.description}</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {category.items.map((skill) => (
+                        <motion.div
+                          key={skill.name}
+                          className="space-y-1"
+                          onHoverStart={() => debouncedSetHoveredSkill(skill.name)}
+                          onHoverEnd={() => debouncedSetHoveredSkill(null)}
+                        >
+                          <div className="flex justify-between items-center">
+                            <span className="text-xs font-semibold text-foreground">{skill.name}</span>
+                            <span className={`text-xs font-medium transition-all duration-200 ${
+                              skill.isHovered ? 'text-primary scale-110' : 'text-foreground/60'
+                            }`}>
+                              {skill.level}%
+                            </span>
+                          </div>
+                          <div className="h-1 rounded-full bg-border/30 overflow-hidden">
+                            <motion.div
+                              className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
+                              initial="hidden"
+                              whileInView="visible"
+                              viewport={{ once: true }}
+                              variants={progressVariants}
+                              custom={skill.level}
+                            />
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
